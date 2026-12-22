@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>StationeryPro</title>
+<meta name="claude:search" content="A stationery shop billing app preview with shop login, personalised greeting, daily income bar chart, perfect and quick billing, bill history, 120 stationery products with search, low-stock alerts, AI profit analyzer and a QR printing desk. Colourful, mobile friendly.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f7ff;--bgi:linear-gradient(160deg,#ffffff 0%,#eef3ff 45%,#fff2f9 100%);--cd:#fff;--tx:#1b1b2f;--mu:#6e7191;--ac:#5b4ef0;--ac2:#8b5cf6;--ok:#12a36b;--bad:#e5484d;--bd:#e6e7f3;--sh:0 4px 16px rgba(60,60,120,.08);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1020;--bgi:#0f1020;--cd:#1a1b30;--tx:#f0f0fa;--mu:#9a9cc0;--ac:#8277ff;--bd:#2c2d4a;--sh:none;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1020;--bgi:#0f1020;--cd:#1a1b30;--tx:#f0f0fa;--mu:#9a9cc0;--ac:#8277ff;--bd:#2c2d4a;--sh:none;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0}
+html{background:var(--bg)}body{background:var(--bgi);min-height:100vh;color:var(--tx);font:16px/1.4 -apple-system,system-ui,Segoe UI,Roboto,sans-serif;padding-bottom:84px}
+.w{max-width:480px;margin:0 auto;padding:14px}
+.hero{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;border-radius:20px;padding:18px;margin-bottom:12px;box-shadow:var(--sh)}
+.hero h1{margin:0;font-size:22px}.hero .mu{color:#e6e3ff}
+h2{font-size:17px;margin:16px 0 8px}h3{margin:0;font-size:16px}
+.mu{color:var(--mu);font-size:13px}
+.c{background:var(--cd);border-radius:16px;padding:14px;margin-bottom:10px;box-shadow:var(--sh);border:1px solid var(--bd)}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.big{font-size:26px;font-weight:800}
+input,select{width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--bd);background:var(--cd);color:var(--tx);font-size:16px;margin:4px 0}
+input:focus{outline:none;border-color:var(--ac)}
+button{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;border:0;border-radius:12px;padding:13px 14px;font-size:15px;font-weight:700;cursor:pointer}
+button.s{background:transparent;color:var(--ac);border:1.5px solid var(--ac)}button.r{background:var(--bad)}button.sm{padding:7px 11px;font-size:13px}button.f{width:100%}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--bd)}.row:last-child{border:0}
+.ic{width:38px;height:38px;border-radius:11px;background:var(--bg);display:grid;place-items:center;font-size:19px;flex:none}
+.tag{font-size:11px;padding:3px 8px;border-radius:99px;background:var(--bd);color:var(--mu);font-weight:600}.tag.low{background:#ffe3e3;color:#c22}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--bd);border-radius:12px;padding:4px;margin-bottom:10px}
+.seg button{background:none;color:var(--mu);box-shadow:none}.seg button.on{background:var(--cd);color:var(--ac)}
+.chart{display:flex;align-items:flex-end;gap:8px;height:150px;padding-top:18px}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:11px;color:var(--mu)}
+.col i{display:block;width:100%;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,var(--ac2),var(--ac));opacity:.55}.col.t i{opacity:1}.col b{font-size:10px;color:var(--tx)}
+.hb{height:12px;border-radius:6px;background:linear-gradient(90deg,var(--ac),var(--ac2))}.hb.n{background:var(--bad)}
+.adv{font-size:12px;color:var(--mu);margin-top:3px}
+.q{display:flex;align-items:center;gap:8px}.q button{padding:4px 11px;font-size:16px}
+.line{padding:10px 0;border-bottom:1px solid var(--bd)}
+.rc{background:#fff;color:#222;border-radius:16px;padding:18px;font-family:ui-monospace,Menlo,monospace;font-size:13px;box-shadow:var(--sh)}
+.rc .row{border-color:#ddd;padding:5px 0}
+.alert{background:#fff1f0;color:#a12a2a;border-radius:12px;padding:10px;margin-bottom:10px;font-size:14px}
+#qr{display:flex;justify-content:center;padding:12px;background:#fff;border-radius:12px;margin:8px 0}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--cd);border-top:1px solid var(--bd);display:flex;padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:0 -4px 16px rgba(60,60,120,.08)}
+nav button{flex:1;background:none;color:var(--mu);border-radius:0;font-size:10px;padding:9px 0;font-weight:600}nav button span{font-size:19px;display:block}nav button.on{color:var(--ac)}
+@media print{nav,.np{display:none!important}}
+</style></head><body>
+<div class="w" id="app"></div><nav id="nav" hidden></nav>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const CAT=`Writing|Ball Pen Blue:10,Ball Pen Black:10,Ball Pen Red:10,Gel Pen:20,Fountain Pen:80,Ink Bottle:45,Pencil HB:5,Pencil 2B:6,Mechanical Pencil:30,Pencil Lead:15,Eraser:5,Sharpener:5,Sketch Pen Set:60,Highlighter:30,Permanent Marker:25,Whiteboard Marker:30,Chalk Box:20,Correction Pen:25,Correction Tape:30
+Paper|Notebook A4:45,Notebook A5:30,Long Notebook 200pg:70,Spiral Notebook:60,Diary:120,Sticky Notes:40,Chart Paper:8,A4 Paper Ream:380,A3 Paper:6,Graph Book:40,Drawing Book:50,Record Book:90,Color Paper Pack:50,Carbon Paper:15,Tracing Paper:10,Envelope:3,Brown Cover:4
+Office|Stapler:60,Staple Pins Box:20,Paper Clips Box:25,Binder Clips:30,Punch Machine:90,Scissors:40,Paper Cutter:35,Glue Stick:25,Fevicol Bottle:20,Cello Tape:20,Brown Tape:40,Double Tape:25,Rubber Band Pack:20,Gum Bottle:15,File Folder:25,Box File:80,Clip Board:50,Display File:90,Plastic Folder:15,Pen Stand:70,Stamp Pad:40,Stamp Ink:30,Calculator:250,Tag Labels:30,Sticker Sheet:20,Whiteboard:350,Duster:15
+School|Geometry Box:120,Ruler 30cm:15,Steel Scale:30,Compass:60,Protractor:15,Set Square:25,School Bag:450,Lunch Box:150,Water Bottle:120,Tuition Bag:200,Exam Pad:60,Atlas:90,Slate:25
+Art|Crayons:40,Oil Pastels:70,Water Colour Set:90,Poster Colour:60,Paint Brush Set:50,Canvas Board:120,Sketch Book:80,Clay Pack:50,Glitter Pack:30,Craft Paper:10,Foam Sheet:20,Thread Roll:15
+Printing|Photocopy B/W:2,Colour Print:10,Lamination A4:20,Spiral Binding:40,Passport Photos:50,ID Card:30,Visiting Card Pack:150,Photo Paper:15,Printer Ink Refill:250,Toner Refill:600,Pen Drive 16GB:400,Memory Card:350`;
+const IC={Writing:'✏️',Paper:'📒',Office:'📎',School:'🎒',Art:'🎨',Printing:'🖨️'},SEED=[2400,3100,2800,3600,3300,4100];
+const S={shop:null,id:null,tab:'home',mode:'perfect',cart:[],bills:[],q:'',sq:'',aq:'',cust:'',disc:'',queue:[],view:'shop',rc:null,add:false,P:[]};
+CAT.split('\n').forEach(l=>{const[c,it]=l.split('|');it.split(',').forEach(x=>{const[n,p]=x.split(':'),i=S.P.length;S.P.push({n,c,p:+p,k:Math.round(p*.75),s:15+(i*7)%45,m:8,sold:i%9?(i*7)%25:0})})});
+try{const x=JSON.parse(localStorage.getItem('stp2'));if(x){S.shop=x.shop;S.id=x.id;if(x.P)S.P=x.P;if(x.bills)S.bills=x.bills}}catch(e){}
+const $=s=>document.querySelector(s),R=n=>'₹'+Math.round(n).toLocaleString('en-IN'),esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const save=()=>{try{localStorage.setItem('stp2',JSON.stringify({shop:S.shop,id:S.id,P:S.P,bills:S.bills}))}catch(e){}};
+function toast(m){const t=document.createElement('div');t.textContent=m;t.style.cssText='position:fixed;left:16px;right:16px;bottom:96px;background:#1b1b2f;color:#fff;padding:12px;border-radius:12px;text-align:center;z-index:9;font-weight:600';document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
+const tabs=[['home','🏠','Home'],['bill','🧾','Bill'],['stock','📦','Stock'],['ai','📊','AI'],['hist','🕘','History'],['print','🖨️','Print']];
+const low=()=>S.P.filter(p=>p.s<=p.m),total=()=>Math.max(0,S.cart.reduce((a,l)=>a+l.q*l.pr,0)-(+S.disc||0));
+const dk=t=>new Date(t).toDateString();
+function days(){const o=[];for(let d=6;d>=0;d--){const t=new Date();t.setDate(t.getDate()-d);const v=d?SEED[6-d]:S.bills.filter(b=>dk(b.ts)===dk(Date.now())).reduce((a,b)=>a+b.total,0);o.push({l:t.toLocaleDateString('en',{weekday:'short'}),v,t:!d})}return o}
+function render(){
+ const a=$('#app'),nav=$('#nav');
+ if(S.view==='cust'){nav.hidden=true;return cust(a)}
+ if(!S.shop){nav.hidden=true;a.innerHTML=`<div class="hero" style="margin-top:40px;text-align:center;padding:30px 18px"><div style="font-size:54px">✏️</div><h1>StationeryPro</h1><div class="mu">Billing · Stock · Profit · Printing</div></div><div class="c"><h3>Shop login</h3><input id="sn" placeholder="Shop name"><input id="si" placeholder="Shop ID" inputmode="numeric"><button class="f" style="margin-top:8px" onclick="login()">Login</button></div>`;return}
+ if(S.rc){nav.hidden=true;return receipt(a)}
+ nav.hidden=false;nav.innerHTML=tabs.map(t=>`<button class="${S.tab===t[0]?'on':''}" onclick="S.tab='${t[0]}';render()"><span>${t[1]}</span>${t[2]}</button>`).join('');
+ a.innerHTML=({home,bill,stock,ai,hist,print:prn,set})[S.tab]();scrollTo(0,0);if(S.tab==='print')qr();
+}
+function login(){const n=$('#sn').value.trim(),i=$('#si').value.trim();if(!n||!i)return toast('Enter shop name and ID');S.shop=n;S.id=i;save();render()}
+function home(){const d=days(),mx=Math.max(...d.map(x=>x.v),1),td=d[6].v,tb=S.bills.filter(b=>dk(b.ts)===dk(Date.now())).length,
+ top=S.P.map(p=>({p,v:(p.p-p.k)*p.sold})).sort((a,b)=>b.v-a.v).slice(0,5),tm=top[0].v||1,l=low();
+ return `<div class="hero"><div style="display:flex;justify-content:space-between"><div><h1>Hi ${esc(S.shop)} 👋</h1><div class="mu">Shop ID ${esc(S.id)}</div></div><button class="sm" style="background:rgba(255,255,255,.2)" onclick="S.tab='set';render()">⚙️</button></div><div class="mu" style="margin-top:14px">Today's income</div><div class="big">${R(td)}</div><div class="mu">${tb} bills today</div></div>
+ <div class="g"><button onclick="S.tab='bill';render()">🧾 New bill</button><button class="s" onclick="S.tab='print';render()">🖨️ Print desk</button></div>
+ <h2>Daily income · last 7 days</h2><div class="c"><div class="chart">${d.map(x=>`<div class="col ${x.t?'t':''}"><b>${x.v?(x.v/1000).toFixed(1)+'k':'0'}</b><i style="height:${Math.max(x.v/mx*100,3)}%"></i>${x.l}</div>`).join('')}</div></div>
+ <h2>Top profit products</h2><div class="c">${top.map(x=>`<div style="margin:8px 0"><div class="row" style="border:0;padding:0"><span>${esc(x.p.n)}</span><b>${R(x.v)}</b></div><div class="hb" style="width:${Math.max(x.v/tm*100,2)}%"></div></div>`).join('')}</div>
+ <h2>Low stock ${l.length?'<span class="tag low">'+l.length+'</span>':''}</h2><div class="c">${l.length?l.slice(0,6).map(p=>`<div class="row"><span>${esc(p.n)} <span class="tag low">${p.s} left</span></span><button class="sm s" onclick="P(${S.P.indexOf(p)},20)">+20</button></div>`).join(''):'<span class="mu">All items well stocked ✓</span>'}</div>`}
+function P(i,n){S.P[i].s+=n;save();render()}
+function bill(){return `<div class="hero" style="padding:14px"><h1>Billing</h1></div><div class="seg"><button class="${S.mode==='perfect'?'on':''}" onclick="S.mode='perfect';render()">Perfect billing</button><button class="${S.mode==='quick'?'on':''}" onclick="S.mode='quick';render()">Quick billing</button></div>
+ <div class="c"><input placeholder="Customer name (optional)" value="${esc(S.cust)}" oninput="S.cust=this.value">
+ ${S.mode==='perfect'?`<input placeholder="🔍 Search product…" value="${esc(S.q)}" oninput="S.q=this.value;$('#res').innerHTML=pres()"><div id="res">${pres()}</div>`:`<div class="mu" style="margin:6px 0">Just type the item and amount</div><input id="qn" placeholder="Item name"><div class="g"><input id="qp" type="number" placeholder="Price ₹" inputmode="decimal"><input id="qq" type="number" placeholder="Qty" value="1" inputmode="numeric"></div><button class="f" onclick="addQ()">＋ Add item</button>`}</div>
+ <div class="c"><h3>Bill items (${S.cart.length})</h3>${S.cart.length?S.cart.map((l,i)=>`<div class="line"><div class="row" style="border:0;padding:0"><b>${esc(l.n)}</b><button class="sm s" onclick="S.cart.splice(${i},1);render()">✕</button></div>${S.mode==='perfect'?`<input placeholder="Type / brand / note (optional)" value="${esc(l.t)}" onchange="S.cart[${i}].t=this.value">`:''}<div class="row" style="border:0"><div class="q"><button class="s" onclick="qt(${i},-1)">−</button><b>${l.q}</b><button class="s" onclick="qt(${i},1)">＋</button></div><div style="display:flex;align-items:center;gap:6px">₹<input type="number" style="width:80px;margin:0" value="${l.pr}" onchange="S.cart[${i}].pr=+this.value;render()"></div><b>${R(l.q*l.pr)}</b></div></div>`).join(''):'<div class="mu" style="padding:10px 0">No items yet</div>'}
+ <input type="number" placeholder="Discount ₹ (optional)" value="${S.disc}" onchange="S.disc=this.value;render()"><div class="row"><b>Total</b><span class="big">${R(total())}</span></div><button class="f" onclick="gen()">Generate bill & save</button></div>`}
+function pres(){const q=S.q.toLowerCase(),l=(q?S.P.filter(p=>(p.n+p.c).toLowerCase().includes(q)):[...S.P].sort((a,b)=>b.sold-a.sold)).slice(0,10);
+ return l.map(p=>`<div class="row" onclick="addL(${S.P.indexOf(p)})"><div style="display:flex;gap:10px;align-items:center"><div class="ic">${IC[p.c]||'📦'}</div><div>${esc(p.n)}<div class="mu">${p.c} · stock ${p.s}</div></div></div><b>${R(p.p)}</b></div>`).join('')||'<div class="mu">No match. Use Quick billing to type it in.</div>'}
+function addL(i){const p=S.P[i],e=S.cart.find(l=>l.pid===i&&!l.t);if(e)e.q++;else S.cart.push({pid:i,n:p.n,t:'',q:1,pr:p.p});render()}
+function addQ(){const n=$('#qn').value.trim(),pr=+$('#qp').value,q=+$('#qq').value||1;if(!n||!pr)return toast('Enter item name and price');const pid=S.P.findIndex(p=>p.n.toLowerCase()===n.toLowerCase());S.cart.push({pid,n,t:'',q,pr});render()}
+function qt(i,d){S.cart[i].q=Math.max(1,S.cart[i].q+d);render()}
+function gen(){if(!S.cart.length)return toast('Add at least one item');const b={no:1001+S.bills.length,ts:Date.now(),cust:S.cust,lines:S.cart,disc:+S.disc||0,total:total()};
+ S.cart.forEach(l=>{if(l.pid>=0){S.P[l.pid].s=Math.max(0,S.P[l.pid].s-l.q);S.P[l.pid].sold+=l.q}});S.bills.push(b);S.cart=[];S.cust='';S.disc='';S.rc=b;save();render()}
+function receipt(a){const b=S.rc;a.innerHTML=`<div class="rc"><div style="text-align:center"><b style="font-size:17px">${esc(S.shop)}</b><br>Shop ID ${esc(S.id)}<br>Bill #${b.no} · ${new Date(b.ts).toLocaleString()}<br>Customer: ${esc(b.cust||'Walk-in')}</div><hr>${b.lines.map(l=>`<div class="row"><span>${esc(l.n)}${l.t?' ('+esc(l.t)+')':''}<br>${l.q} × ${R(l.pr)}</span><b>${R(l.q*l.pr)}</b></div>`).join('')}<hr>${b.disc?`<div class="row"><span>Discount</span><b>-${R(b.disc)}</b></div>`:''}<div class="row"><b>TOTAL</b><b style="font-size:18px">${R(b.total)}</b></div><div style="text-align:center;margin-top:10px">Thank you! Visit again 🙏</div></div><p class="mu np" style="text-align:center">✓ Saved to history</p><div class="np"><button class="f" onclick="S.rc=null;render()">Done</button></div>`}
+function hist(){const t=S.bills.filter(b=>dk(b.ts)===dk(Date.now())).reduce((a,b)=>a+b.total,0);
+ return `<div class="hero" style="padding:14px"><h1>Bill history</h1><div class="mu">Today: ${R(t)} · ${S.bills.length} bills total</div></div><div class="c">${S.bills.length?[...S.bills].reverse().map(b=>`<div class="row" onclick="S.rc=S.bills[${S.bills.indexOf(b)}];render()"><div><b>#${b.no}</b> ${esc(b.cust||'Walk-in')}<div class="mu">${new Date(b.ts).toLocaleString()} · ${b.lines.length} items</div></div><b>${R(b.total)}</b></div>`).join(''):'<span class="mu">No bills yet. Create one in Bill.</span>'}</div>`}
+function stock(){return `<div class="hero" style="padding:14px"><h1>Products (${S.P.length})</h1></div><button class="f ${S.add?'s':''}" onclick="S.add=!S.add;render()">${S.add?'Close':'＋ Add product'}</button>
+ ${S.add?`<div class="c" style="margin-top:10px"><input id="an" placeholder="Product name *"><div class="g"><input id="ap" type="number" placeholder="Selling price ₹ *"><input id="ak" type="number" placeholder="Cost ₹ (optional)"><input id="as" type="number" placeholder="Stock (optional)"><select id="ac">${Object.keys(IC).map(c=>`<option>${c}</option>`).join('')}</select></div><button class="f" onclick="addP()">Save product</button></div>`:''}
+ <input style="margin-top:10px" placeholder="🔍 Search products…" value="${esc(S.sq)}" oninput="S.sq=this.value;$('#sres').innerHTML=sres()"><div id="sres">${sres()}</div>`}
+function sres(){const q=S.sq.toLowerCase(),l=S.P.map((p,i)=>[p,i]).filter(([p])=>!q||(p.n+p.c).toLowerCase().includes(q)).slice(0,30);
+ return l.map(([p,i])=>`<div class="c"><div class="row" style="border:0;padding:0"><div style="display:flex;gap:10px;align-items:center"><div class="ic">${IC[p.c]||'📦'}</div><b>${esc(p.n)}</b></div>${p.s<=p.m?'<span class="tag low">Low stock</span>':'<span class="tag">OK</span>'}</div><div class="g3"><label class="mu">Price ₹<input type="number" value="${p.p}" onchange="S.P[${i}].p=+this.value;save()"></label><label class="mu">Stock<input type="number" value="${p.s}" onchange="S.P[${i}].s=+this.value;save();render()"></label><label class="mu">Alert at<input type="number" value="${p.m}" onchange="S.P[${i}].m=+this.value;save();render()"></label></div></div>`).join('')||'<div class="mu">No match</div>'}
+function addP(){const n=$('#an').value.trim(),p=+$('#ap').value;if(!n||!p)return toast('Name and price are needed');S.P.unshift({n,c:$('#ac').value,p,k:+$('#ak').value||Math.round(p*.75),s:+$('#as').value||0,m:5,sold:0});S.add=false;save();toast('Product added ✓');render()}
+function adv(p){const m=(p.p-p.k)/p.p*100;
+ if(p.sold===0)return'No sales yet. Try a discount or bundle it.';
+ if(p.s<=p.m&&p.sold>10)return'Selling well but running out. Restock now.';
+ if(m<25&&p.sold>15)return'High volume, thin margin ('+Math.round(m)+'%). Raise price ₹1–2.';
+ if(m>=35)return'Strong margin. Promote it at the counter.';
+ return'Healthy. Keep monitoring.'}
+function ai(){const al=S.P.map(p=>({p,v:(p.p-p.k)*p.sold})),tp=al.reduce((a,x)=>a+x.v,0),b=[...al].sort((x,y)=>y.v-x.v)[0];
+ return `<div class="hero" style="padding:14px"><h1>AI Profit Analyzer</h1><div class="mu">Total profit ${R(tp)} · Best: ${esc(b.p.n)}</div></div><input placeholder="🔍 Search any product…" value="${esc(S.aq)}" oninput="S.aq=this.value;$('#ares').innerHTML=ares()"><div id="ares">${ares()}</div>`}
+function ares(){const q=S.aq.toLowerCase();let l=S.P.map(p=>({p,v:(p.p-p.k)*p.sold})).filter(x=>q?(x.p.n+x.p.c).toLowerCase().includes(q):x.v>0).sort((a,b)=>b.v-a.v).slice(0,15);const mx=Math.max(...l.map(x=>x.v),1);
+ return `<div class="c">${l.map(x=>`<div style="margin:12px 0"><div class="row" style="border:0;padding:0"><span>${esc(x.p.n)} <span class="tag">${x.p.sold} sold</span></span><b>${R(x.v)}</b></div><div class="hb ${x.v?'':'n'}" style="width:${Math.max(x.v/mx*100,2)}%"></div><div class="adv">💡 ${adv(x.p)}</div></div>`).join('')||'<span class="mu">No match</span>'}</div>`}
+function prn(){return `<div class="hero" style="padding:14px"><h1>Printing Desk</h1><div class="mu">Customers scan the QR to send files</div></div><div class="c"><div id="qr"></div><div class="mu" style="text-align:center">${esc(S.shop)} · ID ${esc(S.id)}<br>Scan with Google Lens or any camera</div><button class="s f" style="margin-top:10px" onclick="S.view='cust';render()">Preview customer page</button></div>
+ <h2>Incoming files (${S.queue.length})</h2>${S.queue.length?S.queue.map((q,i)=>`<div class="c"><b>📄 ${esc(q.name)}</b><div class="mu">${q.size} · ${q.copies} copy</div>${q.url?`<img src="${q.url}" style="width:100%;border-radius:10px;margin:8px 0">`:'<div class="mu" style="padding:16px;background:var(--bg);border-radius:10px;text-align:center;margin:8px 0">Document preview</div>'}<div class="g"><button class="r" onclick="S.queue.splice(${i},1);render()">Reject</button><button onclick="doPrint(${i})">Approve & print</button></div></div>`).join(''):'<div class="c mu">No files yet. Use "Preview customer page" to send a test file.</div>'}`}
+function appUrl(){try{return localStorage.getItem('stpurl')||'https://claude.ai/artifact/5HMp31xU7x3DFrReRhvXtG'}catch(e){return 'https://claude.ai/artifact/5HMp31xU7x3DFrReRhvXtG'}}function qr(){const e=$('#qr');if(window.QRCode)new QRCode(e,{text:appUrl()+'#upload',width:170,height:170});else e.textContent='QR unavailable'}
+function doPrint(i){const q=S.queue[i];S.queue.splice(i,1);render();toast('Printing "'+q.name+'" · file deleted ✓')}
+function cust(a){a.innerHTML=`<div class="hero"><h1>Send to ${esc(S.shop||'the shop')}</h1><div class="mu">Upload PDFs, photos or images to print</div></div><div class="c"><input type="file" id="f" accept=".pdf,image/*"><input type="number" id="cp" value="1" min="1" placeholder="Copies"><button class="f" onclick="send()">Send to shop</button></div><button class="s f" onclick="S.view='shop';S.tab='print';render()">← Back to shop view</button>`}
+function send(){const f=$('#f').files[0];if(!f)return toast('Choose a file first');const q={name:f.name,size:Math.round(f.size/1024)+' KB',copies:$('#cp').value||1};if(f.type.startsWith('image/'))q.url=URL.createObjectURL(f);S.queue.push(q);toast('Sent! Waiting for shop approval ✓')}
+function set(){return `<div class="hero" style="padding:14px"><h1>Settings</h1></div><div class="c"><div class="row"><span>Shop name</span><b>${esc(S.shop)}</b></div><div class="row"><span>Shop ID</span><b>${esc(S.id)}</b></div><div class="row"><span>Low-stock alerts</span><b>On</b></div><div style="padding:8px 0"><div class="mu">Your own app link (QR will use it)</div><input placeholder="https://yourshop.com/app" value="${esc(appUrl().includes('claude.ai')?'':appUrl())}" onchange="try{localStorage.setItem('stpurl',this.value.trim().replace(/#.*$/,''))}catch(e){}"></div><div class="row"><span>Siri shortcuts</span><span class="tag">Native app only</span></div><div class="row"><span>Theme</span><button class="sm s" onclick="const d=document.documentElement;d.dataset.theme=d.dataset.theme==='dark'?'light':'dark'">Toggle</button></div></div><button class="r f" onclick="S.shop=null;S.tab='home';save();render()">Log out</button>`}
+if(location.hash==='#upload')S.view='cust';
+render();
+</script></body></html>
